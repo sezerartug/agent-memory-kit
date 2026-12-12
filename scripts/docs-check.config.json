@@ -1,0 +1,16 @@
+{
+  "trackerFile": "docs/WORK.md",
+  "archiveFile": "docs/archive/WORK-CLOSED.md",
+  "docsDir": "docs",
+  "idPrefix": "W",
+  "idDigits": 4,
+  "types": ["request", "decision", "bug", "watch", "idea", "external", "question"],
+  "owners": ["owner", "agent"],
+  "statuses": ["open", "in-progress", "local", "shipped", "on-hold", "dropped", "answered"],
+  "priorities": ["P1", "P2", "P3", "-"],
+  "closedStatuses": ["shipped", "dropped", "answered"],
+  "proofStatuses": ["shipped", "dropped", "answered"],
+  "watchType": "watch",
+  "questionType": "question",
+  "views": { "owner": "owner", "agent": "agent", "watch": "watch", "question": "question" }
+}

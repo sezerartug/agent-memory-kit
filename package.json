@@ -1,0 +1,13 @@
+{
+  "name": "agent-memory-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Second-brain starter kit for AI coding agents (rules, memory, playbook, tracker checker).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/tests/*.test.mjs",
+    "leak-scan": "node scripts/leak-scan.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
