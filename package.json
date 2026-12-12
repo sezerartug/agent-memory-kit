@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test scripts/tests/*.test.mjs",
+    "test": "node --test scripts/tests/docs-check.test.mjs scripts/tests/merge-config.test.mjs scripts/tests/docs-check-untracked.test.mjs scripts/tests/leak-scan.test.mjs",
     "leak-scan": "node scripts/leak-scan.mjs"
   },
   "engines": { "node": ">=20" }

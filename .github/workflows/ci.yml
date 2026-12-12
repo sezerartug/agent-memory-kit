@@ -14,6 +14,6 @@ jobs:
         with:
           node-version: 'lts/*'
       - name: Checker tests
-        run: node --test scripts/tests/docs-check.test.mjs
+        run: node --test scripts/tests/docs-check.test.mjs scripts/tests/merge-config.test.mjs scripts/tests/docs-check-untracked.test.mjs scripts/tests/leak-scan.test.mjs
       - name: Leak scan
         run: node scripts/leak-scan.mjs
