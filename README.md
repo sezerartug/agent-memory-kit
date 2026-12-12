@@ -40,7 +40,7 @@ Run `/kit-update` inside the installed project. It finds the kit through `.agent
 ## FAQ
 
 - **Can I uninstall?** Yes. Delete the files the kit added (the list is in `.agent-memory-kit.json`: `files`), the memory rules you do not want (`memoryRules`), and the manifest. Your own files and history are untouched; git can undo everything.
-- **Which files are mine to edit?** All of them. The kit only keeps the content hash from install time, so an update can tell your edits from untouched files and never overwrites yours without asking. Rule and file names should stay stable, because updates match by name.
+- **Which files are mine to edit?** All of them. The kit only keeps the content hash from install time, so an update can tell your edits from untouched files and never overwrites yours without asking. Exception: the logs the project is expected to edit (`docs/WORK.md`, `LOG.md`, `DECISIONS.md`, `FEATURES.md`, `BUGS.md`, `archive/WORK-CLOSED.md`, `daily/`) are copied once at setup and never tracked or updated afterwards. A file you kept or merged at setup is never replaced silently; it asks again only if the kit changes it. Rule and file names should stay stable, because updates match by name.
 - **What does the manifest contain?** Kit version and source path, setup date, language, packs, agents, installed and dropped memory rules (with hashes), and the installed template files with hashes. No secrets and no personal data.
 - **Does it send data anywhere?** No. Everything is local files; the kit never contacts a server and never pushes. `git pull` of the kit happens only if you say yes.
 

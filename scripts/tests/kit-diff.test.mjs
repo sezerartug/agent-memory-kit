@@ -26,7 +26,11 @@ function makeKit(extra = {}) {
   const kit = tmp();
   const files = {
     'template/CLAUDE.md': '# Project\n',
+    [`template/${D}/START.md`]: '# Start\n',
     [`template/${D}/WORK.md`]: '# Work\n',
+    [`template/${D}/LOG.md`]: '# Log\n',
+    [`template/${D}/daily/2026-01-01.md`]: '# Day\n',
+    [`template/${D}/archive/WORK-CLOSED.md`]: '# Closed\n',
     'template/.claude/agents/test-runner.md': 'runner v1\n',
     'scripts/docs-check.mjs': '// checker\n',
     'scripts/docs-check-lib.mjs': '// lib\n',
@@ -81,7 +85,11 @@ test('kitFiles: template files map to project paths, plus the four checker files
   assert.deepEqual(keys, [
     '.claude/agents/test-runner.md',
     'CLAUDE.md',
+    `${D}/LOG.md`,
+    `${D}/START.md`,
     `${D}/WORK.md`,
+    `${D}/archive/WORK-CLOSED.md`,
+    `${D}/daily/2026-01-01.md`,
     'scripts/docs-check-lib.mjs',
     'scripts/docs-check.config.json',
     'scripts/docs-check.mjs',
@@ -103,7 +111,7 @@ test('initManifestParts: present files hashed, absent ones excluded, rules and p
   assert.equal(p.files['CLAUDE.md'].installed, hashFile(join(project, 'CLAUDE.md')));
   assert.equal(p.files['CLAUDE.md'].kit, hashFile(join(kit, 'template/CLAUDE.md')));
   assert.equal(p.files['scripts/docs-check.mjs'].installed, p.files['scripts/docs-check.mjs'].kit);
-  assert.ok(p.excluded.includes(`${D}/WORK.md`));
+  assert.ok(p.excluded.includes(`${D}/START.md`));
   assert.deepEqual(p.memoryRules.map((r) => r.name).sort(), ['feedback-alpha', 'feedback-beta']);
   assert.equal(p.memoryRules.find((r) => r.name === 'feedback-alpha').hash, hashFile(join(kit, 'memory/feedback-alpha.md')));
   assert.deepEqual(p.playbook, ['flaky-test']);
@@ -180,10 +188,10 @@ test('compare: CRLF re-save of an installed file is not an edit', () => {
 
 test('compare: deletedByUser is informational, even when the kit changed', () => {
   const { kit, project, manifest } = installed();
-  unlinkSync(join(project, `${D}/WORK.md`));
-  put(kit, `template/${D}/WORK.md`, '# Work v2\n');
+  unlinkSync(join(project, `${D}/START.md`));
+  put(kit, `template/${D}/START.md`, '# Start v2\n');
   const r = compare(kit, project, manifest);
-  assert.deepEqual(r.deletedByUser, [`${D}/WORK.md`]);
+  assert.deepEqual(r.deletedByUser, [`${D}/START.md`]);
   assert.deepEqual(r.newFiles, []);
   assert.equal(hasChanges(r), false);
   cleanup(kit, project);
@@ -200,14 +208,14 @@ test('compare: removedInKit', () => {
 
 test('compare: an excluded file is never reported, present or absent in the project', () => {
   const { kit, project, manifest } = installed();
-  delete manifest.files[`${D}/WORK.md`];
-  manifest.excluded = [`${D}/WORK.md`];
-  put(kit, `template/${D}/WORK.md`, '# Work v2\n');
+  delete manifest.files[`${D}/START.md`];
+  manifest.excluded = [`${D}/START.md`];
+  put(kit, `template/${D}/START.md`, '# Start v2\n');
   let r = compare(kit, project, manifest);
-  assert.ok(!Object.values(r).flat().includes(`${D}/WORK.md`));
-  unlinkSync(join(project, `${D}/WORK.md`));
+  assert.ok(!Object.values(r).flat().includes(`${D}/START.md`));
+  unlinkSync(join(project, `${D}/START.md`));
   r = compare(kit, project, manifest);
-  assert.ok(!Object.values(r).flat().includes(`${D}/WORK.md`));
+  assert.ok(!Object.values(r).flat().includes(`${D}/START.md`));
   assert.equal(hasChanges(r), false);
   cleanup(kit, project);
 });
@@ -249,11 +257,9 @@ test('compare: missing optional manifest arrays are tolerated', () => {
   cleanup(kit, project);
 });
 
-// Existing-project mode: the owner keeps their own same-named file. /kit-update step 7 says
-// "keep the old kit hash so the next update shows a conflict again only if the kit changes again".
-// With installed = owner's hash, a later kit change lands in `updatable` ("safe to replace"),
-// so the owner's own file would be overwritten. Expected: conflicts (or newConflicts).
-test('TODO(bug): owner-kept file is classified updatable after a kit change', { todo: 'kit-diff.mjs:94-95 + kit-update.md step 7' }, () => {
+// Regression: a file the owner kept in existing-project mode differs from the kit at install,
+// so it is recorded owner: true and a later kit change is a conflict, never `updatable`.
+test('owner-kept file (different at install) goes to conflicts after a kit change', () => {
   const kit = makeKit();
   const project = tmp('proj ünï');
   for (const [rel, abs] of Object.entries(kitFiles(kit))) put(project, rel, hashless(abs));
@@ -266,10 +272,9 @@ test('TODO(bug): owner-kept file is classified updatable after a kit change', { 
   cleanup(kit, project);
 });
 
-// Same root cause, /kit-update path: owner answers "keep mine" to a conflict, step 7 refreshes
-// `installed` and keeps the OLD kit hash. The very next run, with no new kit change, says
-// `updatable` (safe to replace) for the owner's file. Expected: conflicts.
-test('TODO(bug): keep-mine after a conflict becomes updatable on the next run', { todo: 'kit-diff.mjs:94-95 + kit-update.md step 7' }, () => {
+// Regression: owner answers "keep mine", /kit-update step 7 refreshes `installed` and keeps the
+// OLD kit hash; the next run must not call the owner's file safe to replace.
+test('keep-mine after a conflict stays a conflict on the next run', () => {
   const { kit, project, manifest } = installed();
   const oldKit = manifest.files['CLAUDE.md'].kit;
   put(kit, 'template/CLAUDE.md', '# Project v2\n');
@@ -280,6 +285,100 @@ test('TODO(bug): keep-mine after a conflict becomes updatable on the next run', 
   const r = compare(kit, project, next);
   assert.deepEqual(r.updatable, []);
   assert.deepEqual(r.conflicts, ['CLAUDE.md']);
+  cleanup(kit, project);
+});
+
+// ---- seed-only files and owner: true ----
+const SEED = [`${D}/WORK.md`, `${D}/LOG.md`, `${D}/daily/2026-01-01.md`, `${D}/archive/WORK-CLOSED.md`];
+
+test('seed-only: initManifestParts neither tracks nor excludes them', () => {
+  const { kit, project, manifest } = installed();
+  for (const f of SEED) {
+    assert.ok(!(f in manifest.files), f);
+    assert.ok(!manifest.excluded.includes(f), f);
+  }
+  unlinkSync(join(project, `${D}/LOG.md`));
+  const p = initManifestParts(kit, project);
+  assert.ok(!p.excluded.includes(`${D}/LOG.md`));
+  cleanup(kit, project);
+});
+
+test('seed-only: never reported when edited, deleted, changed in the kit, or new in the kit', () => {
+  const { kit, project, manifest } = installed();
+  put(project, `${D}/WORK.md`, '# Work with my rows\n');
+  put(project, `${D}/daily/2026-01-01.md`, '# my day\n');
+  unlinkSync(join(project, `${D}/LOG.md`));
+  unlinkSync(join(project, `${D}/archive/WORK-CLOSED.md`));
+  for (const f of SEED) put(kit, `template/${f}`, '# kit v2\n');
+  put(kit, `template/${D}/daily/2026-02-02.md`, '# new day\n');
+  put(kit, `template/${D}/DECISIONS.md`, '# new\n');
+  put(kit, `template/${D}/FEATURES.md`, '# new\n');
+  put(kit, `template/${D}/BUGS.md`, '# new\n');
+  const r = compare(kit, project, manifest);
+  for (const [k, v] of Object.entries(r)) assert.deepEqual(v, [], k);
+  assert.equal(hasChanges(r), false);
+  cleanup(kit, project);
+});
+
+test('seed-only: an old manifest that still lists them reports nothing for them', () => {
+  const { kit, project, manifest } = installed();
+  manifest.files[`${D}/WORK.md`] = { installed: 'old', kit: 'old' };
+  put(kit, `template/${D}/WORK.md`, '# kit v2\n');
+  const r = compare(kit, project, manifest);
+  assert.ok(!Object.values(r).flat().includes(`${D}/WORK.md`));
+  cleanup(kit, project);
+});
+
+test('similar names outside the seed list are still tracked', () => {
+  const { kit, project, manifest } = installed();
+  put(kit, `template/${D}/guides/LOG.md`, '# guide\n');
+  put(kit, `template/${D}/dailyish.md`, '# x\n');
+  const r = compare(kit, project, manifest);
+  assert.deepEqual(r.newFiles, [`${D}/dailyish.md`, `${D}/guides/LOG.md`]);
+  cleanup(kit, project);
+});
+
+function ownerKept() {
+  const { kit, project } = installed();
+  put(project, 'CLAUDE.md', '# Project, kept as mine\n');
+  const manifest = { ...initManifestParts(kit, project), droppedRules: [] };
+  return { kit, project, manifest };
+}
+
+test('owner: true is set only for files that differ from the kit at install', () => {
+  const { kit, project, manifest } = ownerKept();
+  assert.equal(manifest.files['CLAUDE.md'].owner, true);
+  assert.equal(manifest.files[`${D}/START.md`].owner, undefined);
+  cleanup(kit, project);
+});
+
+test('owner: true with an unchanged kit reports nothing (not userEdited either)', () => {
+  const { kit, project, manifest } = ownerKept();
+  const r = compare(kit, project, manifest);
+  for (const [k, v] of Object.entries(r)) assert.deepEqual(v, [], k);
+  cleanup(kit, project);
+});
+
+test('owner: true with a changed kit is a conflict, never updatable', () => {
+  const { kit, project, manifest } = ownerKept();
+  put(kit, 'template/CLAUDE.md', '# Project v2\n');
+  let r = compare(kit, project, manifest);
+  assert.deepEqual(r.conflicts, ['CLAUDE.md']);
+  assert.deepEqual(r.updatable, []);
+  assert.equal(hasChanges(r), true);
+  put(project, 'CLAUDE.md', '# Project, kept and edited again\n'); // also edited later
+  r = compare(kit, project, manifest);
+  assert.deepEqual(r.conflicts, ['CLAUDE.md']);
+  cleanup(kit, project);
+});
+
+test('owner: true file deleted by the owner is deletedByUser, not a conflict', () => {
+  const { kit, project, manifest } = ownerKept();
+  unlinkSync(join(project, 'CLAUDE.md'));
+  put(kit, 'template/CLAUDE.md', '# Project v2\n');
+  const r = compare(kit, project, manifest);
+  assert.deepEqual(r.deletedByUser, ['CLAUDE.md']);
+  assert.deepEqual(r.conflicts, []);
   cleanup(kit, project);
 });
 

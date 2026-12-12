@@ -43,12 +43,12 @@ Round 4, memory and hosting
 ## Existing-project mode
 
 Same interview (skip what you can read from the project: name, stack, commands; show it as "(detected, not verified by owner)"). Differences in the actions:
-- **Before the first write:** if the repo is dirty, make a git commit or stash point first (ask). Then show ONE summary (files to copy, files that differ, trackers found, agents, memory rules) and ask a single yes. Write nothing before it.
+- **Before the first write:** if the repo is dirty (any modified, staged or untracked file that is not git-ignored), make a git commit or stash point first (ask). Then show ONE summary (files to copy, files that differ, trackers found, agents, memory rules) and ask a single yes. Write nothing before it.
 - **Never overwrite.** For each template file: missing, copy it. Existing and identical, skip. Existing and different, show a short summary of the difference and ask: keep mine / take kit / merge. Merge means appending only the kit's missing sections, for example the kit's "Tracking" section into an existing `CLAUDE.md` (keep it under 150 lines; if it would exceed, put the extra in `docs/` and link it). Language files: keep the owner's `docs/working-style.md` if it exists.
-- **Existing trackers or TODO lists** (for example `TODO.md`, `BACKLOG.md`, an issue export): offer to import their OPEN items into `docs/WORK.md` as rows with Source=<old file> (add a Source column only if the tracker config lists it; otherwise put the old file name at the start of the row text), keep a mapping list old item -> new ID in the summary, and write it to `docs/LOG.md`. Do not delete the old files; offer to add a "moved to docs/WORK.md" note at their top.
+- **Existing trackers or TODO lists** (for example `TODO.md`, `BACKLOG.md`, an issue export): offer to import their OPEN items into `docs/WORK.md` as rows with Source=<old file> (the tracker has a Source column), keep a mapping list old item -> new ID in the summary, and write it to `docs/LOG.md`. Do not delete the old files; offer to add a "moved to docs/WORK.md" note at their top.
 - **Agents with the same name** in `.claude/agents/`: keep the owner's version, list the differences, do not merge unless asked.
 - **Existing memory** (the memory folder of action 9): add only rules whose file name does not exist yet. Show near-duplicates by topic (same subject, different name) and ask for each. Never overwrite a memory file; add index lines to the existing `MEMORY.md` instead of replacing it.
-- Record in the manifest (action 10b) which files were kept as the owner's own.
+- Record in the manifest (action 10b) which files were kept or merged: `--init` flags every file whose content differs from the kit with `"owner": true`, so `/kit-update` never replaces it silently. Run `--init` AFTER all copy, keep and merge work is finished.
 
 ## Pick for me (non-technical owners)
 - Stack: detect from files present (package manifests, config files); write what you found with "(detected, not verified by owner)"; commands you could not find are "not decided".
@@ -93,7 +93,7 @@ Everything else stays: it is project independent.
 | PROJECT_PATH | absolute path of the project folder |
 Unknown value: write "not decided" and add a tracker row (type question, owner `owner`).
 5. The tracker ID format is `W-0001` (letter W, a dash, four digits; prefix and digit count are set in `scripts/docs-check.config.json`). Create the first rows: one per "not decided" item, one for the first release, and watch rows for backups.
-6. Removing an agent or a rule means editing these lines too:
+6. Removing an agent or a rule means editing these lines too (after removing a rule run `grep -rn "<rule-name>" ~/.claude/projects/<folder>/memory docs CLAUDE.md` and delete every `[[link]]` and working-style bullet that points to it):
 
 | If you remove | Also edit |
 |---|---|
@@ -113,12 +113,12 @@ Unknown value: write "not decided" and add a tracker row (type question, owner `
 8. Domain packs: copy a chosen pack to `docs/domain-pack-<name>.md` and link it from `CLAUDE.md` Invariants.
 9. Memory install: copy ONLY `memory/MEMORY.md` and the chosen `memory/feedback-*.md` (not `memory/README.md`) to `~/.claude/projects/<folder>/memory/`. `<folder>` is the absolute project path with every non-alphanumeric character replaced by `-`: on Windows `C:\dev\my app` becomes `C--dev-my-app`; on macOS or Linux `/home/ann/my app` becomes `-home-ann-my-app`. If unsure, start Claude Code once in the project and look for the newest folder under `~/.claude/projects/`. Never overwrite an existing file without asking; remove dropped rules' lines from `MEMORY.md`. Tell the owner the path.
 10. Stage and check: `git init` if needed, then `git add` (new project: `-A` is fine, it is the first commit and you are the only agent; existing project: add only the files you wrote, by explicit path; the checker only validates tracked files), then `node scripts/docs-check.mjs` and `node --test scripts/tests/docs-check.test.mjs`. If docs-check warns "N files not tracked", stage them and re-run. Fix until green; no leftover `{{` allowed.
-10b. Manifest. Create `.agent-memory-kit.json` in the project root (before the commit). Get the computed parts with `node <kit>/scripts/kit-diff.mjs --kit <kit> --project <project> --init` (it prints `files` with the project hash and the kit hash per file, `excluded` for kit files deliberately not installed, `memoryRules` with kit hashes, `playbook` names); then add the rest by hand:
+10b. Manifest. Create `.agent-memory-kit.json` in the project root (before the commit). Run `--init` explicitly (do not compute hashes by hand): `node <kit>/scripts/kit-diff.mjs --kit <kit> --project <project> --init` (it prints `files` with the project hash and the kit hash per file, `excluded` for kit files deliberately not installed, `memoryRules` with kit hashes, `playbook` names; owner-maintained logs such as `docs/WORK.md`, `LOG.md`, `daily/` are left out on purpose: seed only, never updated); then add the rest by hand:
 ```
 { "manifestVersion": 1, "kitVersion": "<version from the kit's package.json>", "kitSource": "<kit path or URL>",
   "setupDate": "YYYY-MM-DD", "language": "...", "packs": ["..."], "agents": ["<installed agent names>"],
   "memoryRules": [{"name": "...", "hash": "..."}], "droppedRules": ["<rules the owner dropped>"],
-  "files": {"<path>": {"installed": "<hash>", "kit": "<hash>"}}, "excluded": ["..."], "playbook": ["..."] }
+  "files": {"<path>": {"installed": "<hash>", "kit": "<hash>", "owner": true}}, "excluded": ["..."], "playbook": ["..."] }
 ```
 Only the installed memory rules go in `memoryRules`; the dropped ones go in `droppedRules` (compute them as the kit's rules minus installed ones). The file holds no secrets and is sent nowhere. Tell the owner: do not delete it, `/kit-update` needs it.
 11. Commit in English, for example `Add project scaffold from agent-memory-kit`, ending with the attribution line your tool requires. Claude Code's line is:

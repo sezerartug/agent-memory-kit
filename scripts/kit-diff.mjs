@@ -18,6 +18,13 @@ export const SCRIPT_FILES = [
   'scripts/tests/docs-check.test.mjs',
 ];
 
+// Owner-maintained logs: copied once at setup, never tracked, never updated.
+export const SEED_ONLY = [
+  'docs/WORK.md', 'docs/LOG.md', 'docs/DECISIONS.md', 'docs/FEATURES.md', 'docs/BUGS.md',
+  'docs/archive/WORK-CLOSED.md',
+];
+export const isSeedOnly = (rel) => SEED_ONLY.includes(rel) || /^docs\/daily\/.+/.test(rel);
+
 export function hashFile(p) {
   const text = readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
   return createHash('sha256').update(text).digest('hex');
@@ -62,8 +69,13 @@ export function initManifestParts(kit, project) {
   const files = {};
   const excluded = [];
   for (const [rel, abs] of Object.entries(kitFiles(kit))) {
+    if (isSeedOnly(rel)) continue;
     const mine = join(project, rel);
-    if (existsSync(mine)) files[rel] = { installed: hashFile(mine), kit: hashFile(abs) };
+    if (existsSync(mine)) {
+      const installed = hashFile(mine), kitHash = hashFile(abs);
+      // A file that differs from the kit at install time was kept or merged by the owner.
+      files[rel] = installed === kitHash ? { installed, kit: kitHash } : { installed, kit: kitHash, owner: true };
+    }
     else excluded.push(rel);
   }
   const memoryRules = Object.entries(kitRules(kit)).map(([name, p]) => ({ name, hash: hashFile(p) }));
@@ -80,6 +92,7 @@ export function compare(kit, project, manifest) {
   const mf = manifest.files || {};
   const excluded = new Set(manifest.excluded || []);
   for (const [rel, abs] of Object.entries(kf)) {
+    if (isSeedOnly(rel)) continue;
     const mine = join(project, rel);
     const has = existsSync(mine);
     const rec = mf[rel];
@@ -91,7 +104,7 @@ export function compare(kit, project, manifest) {
     const kitChanged = hashFile(abs) !== rec.kit;
     if (!has) { res.deletedByUser.push(rel); continue; }
     const edited = hashFile(mine) !== rec.installed;
-    if (kitChanged && edited) res.conflicts.push(rel);
+    if (kitChanged && (edited || rec.owner)) res.conflicts.push(rel);
     else if (kitChanged) res.updatable.push(rel);
     else if (edited) res.userEdited.push(rel);
   }

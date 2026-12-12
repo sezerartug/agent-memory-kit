@@ -40,7 +40,7 @@ Kurulu projenin içinde `/kit-update` çalıştırın. Paketi `.agent-memory-kit
 ## Sık sorulanlar
 
 - **Kaldırabilir miyim?** Evet. Paketin eklediği dosyaları (liste `.agent-memory-kit.json` içindeki `files`), istemediğiniz hafıza kurallarını (`memoryRules`) ve manifest dosyasını silin. Kendi dosyalarınıza ve geçmişe dokunulmaz; git her şeyi geri alabilir.
-- **Hangi dosyaları düzenleyebilirim?** Hepsini. Paket yalnızca kurulum anındaki içerik özetini (hash) tutar; böylece güncelleme sizin düzenlemelerinizi dokunulmamış dosyalardan ayırır ve sormadan ezmez. Kural ve dosya adları sabit kalmalı, çünkü güncelleme adla eşleştirir.
+- **Hangi dosyaları düzenleyebilirim?** Hepsini. Paket yalnızca kurulum anındaki içerik özetini (hash) tutar; böylece güncelleme sizin düzenlemelerinizi dokunulmamış dosyalardan ayırır ve sormadan ezmez. İstisna: projede sürekli düzenlenen kayıtlar (`docs/WORK.md`, `LOG.md`, `DECISIONS.md`, `FEATURES.md`, `BUGS.md`, `archive/WORK-CLOSED.md`, `daily/`) kurulumda bir kez kopyalanır; sonra izlenmez ve güncellenmez. Kurulumda kendi halinde bıraktığınız ya da birleştirdiğiniz dosya sessizce değiştirilmez; yalnız paket onu yeniden değiştirirse sorulur. Kural ve dosya adları sabit kalmalı, çünkü güncelleme adla eşleştirir.
 - **Manifest ne içerir?** Paket sürümü ve kaynak yolu, kurulum tarihi, dil, paketler, ajanlar, kurulan ve bırakılan hafıza kuralları (hash ile) ve kurulan şablon dosyaları (hash ile). Sır ve kişisel veri yok.
 - **Bir yere veri gönderir mi?** Hayır. Her şey yerel dosyadır; paket hiçbir sunucuyla konuşmaz ve push etmez. Paketin `git pull` işlemi yalnız siz "evet" derseniz yapılır.
 
