@@ -17,3 +17,5 @@ jobs:
         run: node --test scripts/tests/docs-check.test.mjs scripts/tests/merge-config.test.mjs scripts/tests/docs-check-untracked.test.mjs scripts/tests/leak-scan.test.mjs
       - name: Leak scan
         run: node scripts/leak-scan.mjs
+      - name: Template links and tracker
+        run: node scripts/docs-check.mjs --config scripts/docs-check.kit.config.json

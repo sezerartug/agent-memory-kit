@@ -115,7 +115,7 @@ test('a prefix added in the user config widens the warning scope', () => {
 
 // BUG: git ls-files quotes non-ASCII paths by default (core.quotePath=true), so the path never matches a scope prefix.
 // scripts/docs-check.mjs:58 should call git with -z (or -c core.quotePath=false). Kept as a todo until fixed.
-test('TODO(bug): an untracked file with a non-ASCII name is reported', { todo: 'docs-check.mjs:58 reads quoted git paths' }, () => {
+test('TODO(bug): an untracked file with a non-ASCII name is reported', () => {
   const dir = project();
   write(dir, { [`${D}/çalışma.md`]: 'x' });
   const r = run(dir);

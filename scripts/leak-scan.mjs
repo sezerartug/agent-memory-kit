@@ -9,10 +9,11 @@
 // Allowlist (committed): scripts/leak-scan.allow.txt, one entry per line: `<path glob> :: <term>`.
 //   Path glob: `*` matches within one folder level, `**` across folders. Term: the matched text, compared
 //   case-insensitively, or `*` for any term. Lines starting with # are comments.
-// Your own names (company, product, person, host): scripts/leak-scan.local.txt, one pattern per line
-// (git-ignored; never commit it, it would reveal what you are hiding).
+// Your own names (company, product, person, host): scripts/leak-scan.local.txt, one name per line, matched
+// literally and case-insensitively (git-ignored; never commit it, it would reveal what you are hiding).
+// Every text file is scanned (binary = a NUL byte in the first 8 KB, skipped and counted).
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, openSync, readSync, closeSync, readFileSync } from 'node:fs';
 
 const INSENSITIVE = [
   'password', 'passwd', 'secret', 'token', 'api[_-]?key', 'BEGIN [A-Z ]*PRIVATE KEY',
@@ -29,7 +30,7 @@ const report = args.includes('--report');
 const suggest = args.includes('--suggest');
 
 const lines = (f) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')) : []);
-const local = lines(LOCAL_FILE);
+const local = lines(LOCAL_FILE).map((s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 const regexes = [new RegExp(`(${[...INSENSITIVE, ...local].join('|')})`, 'gi'), new RegExp(`(${SENSITIVE.join('|')})`, 'g')];
 
 const globToRe = (g) =>
@@ -40,10 +41,37 @@ const allow = lines(ALLOW_FILE).map((l) => {
 });
 const allowed = (file, term) => allow.some((a) => a.re.test(file) && (a.term === '*' || a.term === term.toLowerCase()));
 
-const git = (...a) => execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).split('\n').filter(Boolean);
-const files = [...new Set([...git('ls-files'), ...git('ls-files', '--others', '--exclude-standard')])].filter(
-  (f) => !SELF.includes(f) && /\.(md|mjs|json|txt|yml|yaml|sh|ps1)$|(^|\/)(LICENSE|\.gitignore|\.gitattributes)$/.test(f) && existsSync(f),
-);
+// -z and core.quotePath=false: non-ASCII file names come back verbatim instead of quoted/escaped.
+const git = (...a) =>
+  execFileSync('git', ['-c', 'core.quotePath=false', ...a, '-z'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+    .split('\0')
+    .filter(Boolean);
+const listed = [...new Set([...git('ls-files'), ...git('ls-files', '--others', '--exclude-standard')])].filter((f) => !SELF.includes(f));
+
+function isBinary(path) {
+  const fd = openSync(path, 'r');
+  try {
+    const buf = Buffer.alloc(8192);
+    const n = readSync(fd, buf, 0, 8192, 0);
+    return buf.subarray(0, n).includes(0);
+  } finally {
+    closeSync(fd);
+  }
+}
+const files = [];
+let unreadable = 0;
+let missing = 0;
+let binary = 0;
+for (const f of listed) {
+  try {
+    if (isBinary(f)) binary += 1;
+    else files.push(f);
+  } catch (e) {
+    if (e.code === 'ENOENT') missing += 1; // listed by git but deleted in the working tree
+    else unreadable += 1;
+    console.log(`${e.code === 'ENOENT' ? 'MISSING   ' : 'UNREADABLE'} ${f}: ${e.code ?? e.message}`);
+  }
+}
 
 let bad = 0;
 let ok = 0;
@@ -61,5 +89,5 @@ for (const f of files) {
   });
 }
 if (suggest) console.log([...sug].sort().join('\n'));
-console.log(`${bad} hits to review, ${ok} allowlisted lines`);
-process.exit(report || !bad ? 0 : 1);
+console.log(`${bad} hits to review, ${ok} allowlisted lines, ${binary} binary files skipped, ${missing} deleted-but-listed, ${unreadable} unreadable`);
+process.exit(report || (!bad && !unreadable) ? 0 : 1);

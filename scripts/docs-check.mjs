@@ -22,7 +22,9 @@ import {
 } from './docs-check-lib.mjs';
 
 const git = (...a) =>
-  execFileSync('git', a, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+  execFileSync('git', ['-c', 'core.quotePath=false', ...a], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+// -z: NUL-separated, so non-ASCII file names come back verbatim.
+const gitList = (...a) => git(...a, '-z').split('\0').filter(Boolean);
 
 const args = process.argv.slice(2);
 const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
@@ -46,16 +48,16 @@ if (view) {
 const errors = [];
 let tracked = [];
 try {
-  tracked = git('ls-files').split('\n').filter(Boolean);
+  tracked = gitList('ls-files');
 } catch {
   /* not a git repo: skip link check and ID no-loss */
 }
 for (const file of tracked) {
   if (!inLinkScope(file, cfg) || !existsSync(file)) continue;
-  errors.push(...checkLinks(file, readFileSync(file, 'utf8'), cfg));
+  errors.push(...checkLinks(file, readFileSync(file, 'utf8'), cfg, (p) => existsSync(join(cfg.baseDir, p))));
 }
 try {
-  const untracked = untrackedInScope(git('ls-files', '--others', '--exclude-standard').split('\n').filter(Boolean), cfg);
+  const untracked = untrackedInScope(gitList('ls-files', '--others', '--exclude-standard'), cfg);
   if (untracked.length)
     console.warn(`WARNING: ${untracked.length} files not tracked: stage or commit first (git add <paths>), otherwise their links and IDs are not checked:\n  ${untracked.slice(0, 10).join('\n  ')}`);
 } catch {

@@ -1,0 +1,9 @@
+{
+  "trackerFile": "template/docs/WORK.md",
+  "archiveFile": "template/docs/archive/WORK-CLOSED.md",
+  "baseDir": "template",
+  "linkScope": {
+    "prefixes": ["template/"],
+    "skipPrefixes": [".claude/", "scripts/", "docs/", "template/docs/archive/"]
+  }
+}

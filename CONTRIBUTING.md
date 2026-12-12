@@ -33,7 +33,7 @@ Remove or rewrite every item from the source project:
 - [ ] concrete dates tied to the source history (use `YYYY-MM-DD`)
 - [ ] the rule reads correctly for a project you have never seen
 
-Then run `node scripts/leak-scan.mjs` (your own names go to `scripts/leak-scan.local.txt`, one pattern per line; git-ignored, never commit it). Generic hits (the words secret, token, password inside a rule about them) are accepted in the committed `scripts/leak-scan.allow.txt` (`path glob :: term`); a new hit that is not generic must be fixed, not allowlisted. `--report` lists all hits, `--suggest` prints allowlist lines to review. Explain every new allowlist line in the pull request.
+Then run `node scripts/leak-scan.mjs` (your own names go to `scripts/leak-scan.local.txt`, one name per line, matched literally and case-insensitively; git-ignored, never commit it). Generic hits (the words secret, token, password inside a rule about them) are accepted in the committed `scripts/leak-scan.allow.txt` (`path glob :: term`); a new hit that is not generic must be fixed, not allowlisted. `--report` lists all hits, `--suggest` prints allowlist lines to review. Explain every new allowlist line in the pull request.
 
 ## Commit identity
 

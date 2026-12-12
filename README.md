@@ -66,7 +66,10 @@ Why this layout: `template/` is what a project owns and edits; `memory/` is inst
 node scripts/docs-check.mjs                 # validate everything
 node scripts/docs-check.mjs --view owner    # open rows waiting on the owner, by priority
 node --test scripts/tests/docs-check.test.mjs
+node scripts/docs-check.mjs --config scripts/docs-check.kit.config.json   # at the kit root: checks the template itself
 ```
+
+The default config targets a project (tracker at `docs/WORK.md`); the kit root has no such folder, so use the kit config there. `baseDir` in the config sets the folder doc paths are relative to.
 
 ## Contributing
 

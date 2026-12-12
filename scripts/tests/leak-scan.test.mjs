@@ -179,7 +179,7 @@ test('CRLF line endings in the allowlist and local list are handled', () => {
 
 // BUG: git ls-files quotes non-ASCII paths by default (core.quotePath=true), e.g. "\303\247.md"; the quoted path
 // fails existsSync and the file is silently skipped. scripts/leak-scan.mjs:44 should use -z (or core.quotePath=false).
-test('TODO(bug): a leak in a file with a non-ASCII name is caught', { todo: 'leak-scan.mjs:44 reads quoted git paths' }, () => {
+test('TODO(bug): a leak in a file with a non-ASCII name is caught', () => {
   const dir = project();
   write(dir, { 'notçlar.md': `${PW} here` });
   assert.equal(run(dir).status, 1);

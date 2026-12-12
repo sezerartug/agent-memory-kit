@@ -8,6 +8,7 @@ export const DEFAULTS = {
   trackerFile: 'docs/WORK.md',
   archiveFile: 'docs/archive/WORK-CLOSED.md',
   docsDir: 'docs',
+  baseDir: '', // folder that doc paths are relative to ('' = project root; 'template' to check the kit's template)
   idPrefix: 'W',
   idDigits: 4,
   columns: {

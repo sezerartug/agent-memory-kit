@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- Fix: git file lists are read NUL-separated, so non-ASCII file names are checked by docs-check and leak-scan.
+- leak-scan scans every text file (binary skipped), reports unreadable files, treats local-list names literally.
+- `baseDir` option and `scripts/docs-check.kit.config.json` to check the template at the kit root; CI runs it.
 
 ## 0.1.0
 
