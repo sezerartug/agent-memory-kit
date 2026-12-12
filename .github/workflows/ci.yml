@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: 'lts/*'
       - name: Checker tests
-        run: node --test scripts/tests/docs-check.test.mjs scripts/tests/merge-config.test.mjs scripts/tests/docs-check-untracked.test.mjs scripts/tests/leak-scan.test.mjs
+        run: node --test scripts/tests/docs-check.test.mjs scripts/tests/merge-config.test.mjs scripts/tests/docs-check-untracked.test.mjs scripts/tests/leak-scan.test.mjs scripts/tests/kit-diff.test.mjs
       - name: Leak scan
         run: node scripts/leak-scan.mjs
       - name: Template links and tracker
