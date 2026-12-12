@@ -17,6 +17,10 @@ A rule belongs in the core only if it helps most projects. A rule that only make
 
 Format of memory files: frontmatter `name`, `description` (under about 100 characters), `metadata.type`; body with **Why:** and **How to apply:**. See `memory/README.md`.
 
+## Stable names
+
+Updates (`/kit-update`) match rules, playbook entries, template files and agents by file name. Keep names stable. A rename or removal needs a note in `CHANGELOG.md` (old name, new name) so installed projects can follow; prefer adding a new file over renaming.
+
 ## Playbook entries
 
 Fields: title, **Symptom**, **First check**, **Fix**, **Rule it created** (link to the memory). Add it to `playbook/README.md`.

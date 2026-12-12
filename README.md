@@ -15,15 +15,34 @@ Coding agents forget. Every new project, every `/clear`, every new machine start
 - **Automation** (`scripts/docs-check`): a zero-dependency checker for the tracker, link check and dated follow-ups.
 - **A setup agent** (`/setup`) that interviews you and installs all of it.
 
-## Quick start (5 steps)
+## Quick start
 
-1. Download or clone this repository next to your project (or anywhere you like).
-2. Start Claude Code inside this kit folder and run `/setup`; give it the path of your new project folder.
-3. Answer the setup questions (language, project, team, risk areas, release process, models, memory). Accept the recommended defaults if unsure.
-4. The agent copies `template/`, fills the placeholders, installs the seed memory into Claude Code's memory folder and runs `node scripts/docs-check.mjs`.
-5. Start work. At session start the agent reads `docs/START.md`; at the end run `/session-close`; once a week `/weekly-memory-review`.
+Needs Node 20 or newer for the checker; nothing else to install. First download or clone this repository next to your project (or anywhere you like), then start Claude Code inside the kit folder and run `/setup`. It checks the target folder and picks the path for you.
 
-Needs Node 20 or newer for the checker; nothing else to install.
+### New project
+
+1. Run `/setup` and give the path of your new (empty) project folder.
+2. Answer the setup questions (language, project, team, risk areas, release process, models, memory). Accept the recommended defaults if unsure.
+3. The agent copies `template/`, fills the placeholders, installs the seed memory into Claude Code's memory folder, writes `.agent-memory-kit.json` and runs `node scripts/docs-check.mjs`.
+4. Start work. At session start the agent reads `docs/START.md`; at the end run `/session-close`; once a week `/weekly-memory-review`.
+
+### Existing project
+
+1. Run `/setup` and give the path of the project that already has files. Setup sees them and switches to existing-project mode.
+2. It never overwrites. Missing files are copied, identical ones skipped, and for a file that differs you choose: keep mine, take the kit's, or merge (the kit's missing sections are appended).
+3. Old TODO or tracker files can be imported into `docs/WORK.md`; the old files stay, with an optional "moved" note. Your agents with the same name are kept. Only memory rules you do not have yet are added.
+4. You see one summary and answer one yes before anything is written; if the repo has uncommitted changes, a commit or stash point comes first.
+
+## Updating
+
+Run `/kit-update` inside the installed project. It finds the kit through `.agent-memory-kit.json`, shows the CHANGELOG entries since your version, lists new and changed rules, playbook entries and template files, updates files you never edited, asks keep/take/merge for files you edited, applies only what you approve, runs the checker and commits locally. It never pushes.
+
+## FAQ
+
+- **Can I uninstall?** Yes. Delete the files the kit added (the list is in `.agent-memory-kit.json`: `files`), the memory rules you do not want (`memoryRules`), and the manifest. Your own files and history are untouched; git can undo everything.
+- **Which files are mine to edit?** All of them. The kit only keeps the content hash from install time, so an update can tell your edits from untouched files and never overwrites yours without asking. Rule and file names should stay stable, because updates match by name.
+- **What does the manifest contain?** Kit version and source path, setup date, language, packs, agents, installed and dropped memory rules (with hashes), and the installed template files with hashes. No secrets and no personal data.
+- **Does it send data anywhere?** No. Everything is local files; the kit never contacts a server and never pushes. `git pull` of the kit happens only if you say yes.
 
 ## How it works
 
@@ -53,7 +72,7 @@ Everything is plain markdown plus one script. Nothing leaves your machine; the s
 | `memory/` | Seed memory (40 rules) and `README.md` explaining the 4 memory types |
 | `playbook/` | 18 "what to do when" entries |
 | `domain-packs/` | Optional rules per product domain (payments and financial apps, personal data) |
-| `scripts/` | `docs-check` (+ tests), `leak-scan` (+ allowlist), `.github/workflows/ci.yml` runs both |
+| `scripts/` | `docs-check` (+ tests), `kit-diff` (used by `/kit-update`), `leak-scan` (+ allowlist), `.github/workflows/ci.yml` runs both |
 | `CONTRIBUTING.md` | How to propose a rule; sanitization checklist |
 
 Why this layout: `template/` is what a project owns and edits; `memory/` is installed outside the project (Claude Code's memory folder); `playbook/` and `domain-packs/` are read on demand and stay in the kit; `scripts/` is copied into the project so the checker runs there.

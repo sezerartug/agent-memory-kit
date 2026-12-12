@@ -15,15 +15,34 @@ Kodlama ajanları unutur. Her yeni proje, her `/clear`, her yeni bilgisayar sıf
 - **Otomasyon** (`scripts/docs-check`): bağımlılıksız denetleyici: iş listesi, bağlantı denetimi, tarihli takipler.
 - **Kurulum ajanı** (`/setup`): size sorular sorar ve hepsini kurar.
 
-## Hızlı başlangıç (5 adım)
+## Hızlı başlangıç
 
-1. Bu depoyu indirin ya da klonlayın.
-2. Claude Code'u paketin klasöründe açıp `/setup` komutunu çalıştırın ve yeni projenizin yolunu verin.
-3. Kurulum sorularını yanıtlayın (dil, proje, ekip, risk alanları, yayın süreci, modeller, hafıza). Emin değilseniz önerilen varsayılanları kabul edin; dili Türkçe seçin.
-4. Ajan `template/` klasörünü kopyalar, yer tutucuları doldurur, başlangıç hafızasını Claude Code'un hafıza klasörüne kurar ve `node scripts/docs-check.mjs` çalıştırır.
-5. Çalışmaya başlayın. Oturum başında ajan `docs/START.md` okur; sonunda `/session-close`; haftada bir `/weekly-memory-review` çalıştırın.
+Denetleyici için Node 20 ve üstü yeterli; başka kurulum yok. Önce bu depoyu indirin ya da klonlayın, sonra Claude Code'u paketin klasöründe açıp `/setup` çalıştırın. Hedef klasöre bakıp yolu kendisi seçer.
 
-Denetleyici için Node 20 ve üstü yeterli; başka kurulum yok.
+### Yeni proje
+
+1. `/setup` çalıştırın ve yeni (boş) proje klasörünün yolunu verin.
+2. Kurulum sorularını yanıtlayın (dil, proje, ekip, risk alanları, yayın süreci, modeller, hafıza). Emin değilseniz önerilen varsayılanları kabul edin; dili Türkçe seçin.
+3. Ajan `template/` klasörünü kopyalar, yer tutucuları doldurur, başlangıç hafızasını Claude Code'un hafıza klasörüne kurar, `.agent-memory-kit.json` dosyasını yazar ve `node scripts/docs-check.mjs` çalıştırır.
+4. Çalışmaya başlayın. Oturum başında ajan `docs/START.md` okur; sonunda `/session-close`; haftada bir `/weekly-memory-review` çalıştırın.
+
+### Mevcut proje
+
+1. `/setup` çalıştırın ve içinde dosyalar olan projenin yolunu verin. Kurulum dosyaları görür ve "mevcut proje" kipine geçer.
+2. Hiçbir şeyi ezmez. Eksik dosya kopyalanır, aynı olan atlanır; farklı olan için siz seçersiniz: benimki kalsın, paketinki gelsin ya da birleştir (paketin eksik bölümleri sona eklenir).
+3. Eski yapılacaklar ya da iş listesi dosyaları `docs/WORK.md` içine aktarılabilir; eski dosyalar silinmez, isterseniz başına "taşındı" notu eklenir. Aynı adlı ajanlarınız korunur. Hafızaya yalnız sizde olmayan kurallar eklenir.
+4. Bir şey yazılmadan önce tek bir özet görür ve tek "evet" dersiniz; depoda kaydedilmemiş değişiklik varsa önce commit ya da stash noktası alınır.
+
+## Güncelleme
+
+Kurulu projenin içinde `/kit-update` çalıştırın. Paketi `.agent-memory-kit.json` üzerinden bulur, sürümünüzden bu yana CHANGELOG girişlerini gösterir, yeni ve değişen kuralları, oyun kitabı girişlerini ve şablon dosyalarını listeler. Hiç düzenlemediğiniz dosyaları günceller, düzenlediklerinizde "benimki / paketinki / birleştir" sorar, yalnız onayladığınızı uygular, denetleyiciyi çalıştırır ve yerelde commit eder. Asla push etmez.
+
+## Sık sorulanlar
+
+- **Kaldırabilir miyim?** Evet. Paketin eklediği dosyaları (liste `.agent-memory-kit.json` içindeki `files`), istemediğiniz hafıza kurallarını (`memoryRules`) ve manifest dosyasını silin. Kendi dosyalarınıza ve geçmişe dokunulmaz; git her şeyi geri alabilir.
+- **Hangi dosyaları düzenleyebilirim?** Hepsini. Paket yalnızca kurulum anındaki içerik özetini (hash) tutar; böylece güncelleme sizin düzenlemelerinizi dokunulmamış dosyalardan ayırır ve sormadan ezmez. Kural ve dosya adları sabit kalmalı, çünkü güncelleme adla eşleştirir.
+- **Manifest ne içerir?** Paket sürümü ve kaynak yolu, kurulum tarihi, dil, paketler, ajanlar, kurulan ve bırakılan hafıza kuralları (hash ile) ve kurulan şablon dosyaları (hash ile). Sır ve kişisel veri yok.
+- **Bir yere veri gönderir mi?** Hayır. Her şey yerel dosyadır; paket hiçbir sunucuyla konuşmaz ve push etmez. Paketin `git pull` işlemi yalnız siz "evet" derseniz yapılır.
 
 ## Nasıl çalışır
 

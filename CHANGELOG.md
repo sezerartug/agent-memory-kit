@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+
+## 0.2.0
+- Existing-project mode in `/setup`: detects a project with files, never overwrites (keep / take kit / merge), imports old TODO lists into the tracker, keeps same-named agents, adds only new memory rules, asks once before the first write.
+- `.agent-memory-kit.json` manifest written by setup (version, source, language, packs, agents, memory rules, file hashes).
+- `/kit-update` command (template, with a kit-root pointer) and `scripts/kit-diff.mjs` to update an installed project without losing edits.
+- README: New project / Existing project paths, Updating, FAQ.
+- Rule and file names are now stable (updates match by name); see CONTRIBUTING.
 - Fix: git file lists are read NUL-separated, so non-ASCII file names are checked by docs-check and leak-scan.
 - leak-scan scans every text file (binary skipped), reports unreadable files, treats local-list names literally.
 - `baseDir` option and `scripts/docs-check.kit.config.json` to check the template at the kit root; CI runs it.
