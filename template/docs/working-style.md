@@ -11,7 +11,7 @@ The full list. Each rule has a reason; if the reason no longer holds, change the
 
 ## 2. Process
 - Show locally first; release only on an explicit "release it". A push to a private backup is not a release. Why: production is visible to real users.
-- Label every item "live" or "local only". Keep an "awaiting release" list. Staging mirrors production settings. Why: owners mistake local for live.
+- Label every item "live" or "local only". Keep an "awaiting release" list. Staging mirrors production settings; reports list deviations from the brief. Why: owners mistake local for live.
 - Before a release give an itemised checklist (what, where, who, expected). The owner checks staging first.
 - Warn before anything that can interrupt a shared environment. Why: tests and rebuilds took the pilot down.
 - Every request, question, decision and follow-up is a tracker row in the same turn. Why: parallel work and `/clear` made them vanish.
@@ -19,12 +19,13 @@ The full list. Each rule has a reason; if the reason no longer holds, change the
 - Every phase ends with a summary and a logic/security review; nothing open is hidden.
 - A mistake made twice becomes a rule (file, memory, start list, bug entry).
 - Check earlier decisions before delegating.
+- In expert fields the agent researches, decides as an expert would, applies it and labels it "researched"; the expert reviews later.
 
 ## 3. Team and cost
 - The main session coordinates, verifies and reports; it does not do the work. Why: the main context is the most expensive.
 - Cheapest sufficient model; set model and effort explicitly on every delegation and tell the owner.
-- The model that wrote the code does not test it; tests come first.
-- At most 2-3 agents at once, memory under 90%; stop finished agents; isolated copies only for simultaneous code writers and removed when merged.
+- The model that wrote the code does not test it; tests come first; the tester reports bugs and never edits production code; tests run after proposal approval and before release.
+- At most 2-3 agents at once, memory under 90%; stop finished agents; isolated copies only for simultaneous code writers and removed when merged; each parallel agent gets its own test database and port; independent jobs (tests, visual check, end-to-end) go to separate agents.
 - Keep context small: ranges, not whole files; long output to subagents; clear between tasks.
 
 ## 4. Quality
@@ -32,7 +33,7 @@ The full list. Each rule has a reason; if the reason no longer holds, change the
 - Test the changed area; the full suite at phase end and before a release.
 - Every change judged by performance, security, flexibility, one line each.
 - Dates/times validated on UI and server; start not in the past, end after start; the server clock rules.
-- UI: five widths; reuse the design language; right component for the job; nothing pointless; every business setting editable in the admin UI.
+- UI: five widths; the agent looks at screenshots and measures px (overflow, gaps, touch targets); dev-tools phone mode misdraws native dropdowns; one shared select component, lock scroll under an open sheet; reuse the design language; right component for the job; nothing pointless; every business setting editable in the admin UI.
 - Additive changes: backward compatible; tell the owner which outside requests are unnecessary.
 
 ## 5. Records

@@ -22,3 +22,4 @@ Each entry: **Symptom, First check, Fix, Rule it created.** `[[feedback-name]]` 
 | Generated code is silently wrong after a shell write | [shell-ate-my-code.md](shell-ate-my-code.md) |
 | Finished agents still show as running | [finished-agent-still-listed.md](finished-agent-still-listed.md) |
 | An admin is logged out during your checks | [admin-logged-out.md](admin-logged-out.md) |
+| A changed image or static file does not update for visitors | [changed-asset-not-updating.md](changed-asset-not-updating.md) |

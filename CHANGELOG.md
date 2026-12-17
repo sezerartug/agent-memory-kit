@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Rules extended (no new files): expert-field decisions labelled "researched"; separate test DB and port per parallel agent and splitting independent jobs; tester never edits production code; agents look at and measure screenshots; native select in phone emulation and a shared select component with scroll lock; reports list deviations from the brief; migration playbook covers parked features.
 
 ## 0.2.0
 - Existing-project mode in `/setup`: detects a project with files, never overwrites (keep / take kit / merge), imports old TODO lists into the tracker, keeps same-named agents, adds only new memory rules, asks once before the first write.

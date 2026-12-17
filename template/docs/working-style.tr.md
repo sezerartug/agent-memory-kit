@@ -11,7 +11,7 @@ Tam liste. Her kuralın bir nedeni var; neden geçerliliğini yitirirse kural de
 
 ## 2. Süreç
 - Önce yerelde göster; yalnız açık "yayına al" denince yayınla. Özel yedek depoya push yayın değildir. Neden: yayın ortamını gerçek kullanıcılar görür.
-- Her kalemi "canlıda" ya da "yalnız yerelde" diye etiketle. "Yayın bekleyenler" listesi tut. Test ortamı canlı ayarlarının aynısını taşısın. Neden: sahipler yereli canlı sanır.
+- Her kalemi "canlıda" ya da "yalnız yerelde" diye etiketle. "Yayın bekleyenler" listesi tut. Test ortamı canlı ayarlarının aynısını taşısın; raporlar brief'ten sapmaları ayrıca listeler. Neden: sahipler yereli canlı sanır.
 - Yayından önce madde madde liste ver (ne, nerede, hangi rol, beklenen sonuç). Sahip önce test ortamında bakar.
 - Paylaşılan ortamı kesebilecek işten önce uyar. Neden: test ve yeniden derleme pilotu düşürdü.
 - Her istek, soru, karar ve takip aynı turda iş listesine satır olur. Neden: paralel iş ve `/clear` bunları kaybettiriyordu.
@@ -19,12 +19,13 @@ Tam liste. Her kuralın bir nedeni var; neden geçerliliğini yitirirse kural de
 - Her faz özetle ve mantık/güvenlik incelemesiyle biter; açık kalan gizlenmez.
 - İki kez yapılan hata kural olur (dosya, hafıza, başlangıç listesi, hata kaydı).
 - Görev vermeden önce önceki kararları kontrol et.
+- Uzmanlık alanlarında (hukuk, vergi) ajan araştırır, uzman gibi karar verir, uygular ve "araştırıldı" diye etiketler; uzman sonra bakar.
 
 ## 3. Ekip ve maliyet
 - Ana oturum koordine eder, doğrular ve raporlar; işi yapmaz. Neden: ana bağlam en pahalısıdır.
 - Yeterli en ucuz model; her görevde model ve eforu açıkça ver, sahibe söyle.
-- Kodu yazan model onu test etmez; testler önce yazılır.
-- Aynı anda en çok 2-3 ajan, bellek %90 altında; biten ajanı durdur; ayrı kopya yalnız aynı anda kod yazan ajanlar için, birleşince sil.
+- Kodu yazan model onu test etmez; testler önce yazılır; test ajanı hatayı raporlar, üretim kodunu değiştirmez; testler öneri onayından sonra, yayından önce koşar.
+- Aynı anda en çok 2-3 ajan, bellek %90 altında; biten ajanı durdur; ayrı kopya yalnız aynı anda kod yazan ajanlar için, birleşince sil; her paralel ajanın kendi test veritabanı ve portu olur; bağımsız işler (test, görsel kontrol, uçtan uca) ayrı ajanlara bölünür.
 - Bağlamı küçük tut: tüm dosya yerine aralık; uzun çıktı alt ajana; görevler arası temizle.
 
 ## 4. Kalite
@@ -32,7 +33,7 @@ Tam liste. Her kuralın bir nedeni var; neden geçerliliğini yitirirse kural de
 - Değişen bölgeyi test et; tam takım faz sonunda ve yayından önce.
 - Her değişiklik performans, güvenlik, esneklik açısından tek satırla değerlendirilir.
 - Tarih/saat girdileri arayüzde ve sunucuda doğrulanır; başlangıç geçmişte olamaz, bitiş başlangıçtan sonra; sunucu saati geçerlidir.
-- Arayüz: beş genişlik; mevcut tasarım dilini kullan; işe uygun bileşen; gereksiz öğe yok; her işletme ayarı yönetici ekranından değişebilir.
+- Arayüz: beş genişlik; ajan ekran görüntüsüne kendisi bakar ve px ölçer (taşma, boşluk, dokunma hedefi); geliştirici araçlarının telefon kipi yerel açılır listeyi yanlış çizer; tek ortak seçim bileşeni, panel açıkken alttaki kaydırmayı kilitle; mevcut tasarım dilini kullan; işe uygun bileşen; gereksiz öğe yok; her işletme ayarı yönetici ekranından değişebilir.
 - Eklemeler geriye uyumlu; dışarıdan gelen gereksiz istekleri sahibe bildir.
 
 ## 5. Kayıtlar
