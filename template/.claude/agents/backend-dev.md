@@ -1,6 +1,6 @@
 ---
 name: backend-dev
-description: Implements server-side work: API, data, migrations, integration tests (not the money/safety-critical core).
+description: "Implements server-side work: API, data, migrations, integration tests (not the money/safety-critical core)."
 tools: Read, Edit, Write, Grep, Glob, Bash
 model: sonnet
 ---
