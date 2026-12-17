@@ -1,5 +1,5 @@
 ---
-description: Save a full session record: tracker, daily list, log, decisions, memory note, commit
+description: "Save a full session record: tracker, daily list, log, decisions, memory note, commit"
 ---
 
 Run this at end of day, before `/clear`, before sleep, or when context is nearly full (do not ask first).

@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- CI minutes budget rule extended: manual-only start through a guard script, with a daily limit and a monthly share, when repositories share one quota.
+- Fix: frontmatter descriptions that contain a colon followed by a space are quoted in agents and commands (unquoted they are invalid YAML).
+- Docs: the seed memory has 41 rules, not 40.
 - New rule: CI minutes budget (batch pushes, path filters for docs, slow suites on a schedule, check remaining minutes).
 - Rules extended (no new files): expert-field decisions labelled "researched"; separate test DB and port per parallel agent and splitting independent jobs; tester never edits production code; agents look at and measure screenshots; native select in phone emulation and a shared select component with scroll lock; reports list deviations from the brief; migration playbook covers parked features.
 

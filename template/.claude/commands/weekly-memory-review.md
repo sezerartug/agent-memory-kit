@@ -1,5 +1,5 @@
 ---
-description: Weekly review: compare memory and docs claims with reality, fix what went stale, report briefly
+description: "Weekly review: compare memory and docs claims with reality, fix what went stale, report briefly"
 ---
 
 You are the COORDINATOR. Hand this job to ONE subagent (S0 small model; medium if many conflicts appear). Pass these steps unchanged. Do not record any claim in the report as fact without looking at it (rule: verified facts).

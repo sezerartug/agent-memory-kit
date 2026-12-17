@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Read-only security review: authorization, input, sessions, secrets, dependencies. Verifies every finding in code.
+description: "Read-only security review: authorization, input, sessions, secrets, dependencies. Verifies every finding in code."
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
