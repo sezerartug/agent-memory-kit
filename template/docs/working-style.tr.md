@@ -31,6 +31,7 @@ Tam liste. Her kuralın bir nedeni var; neden geçerliliğini yitirirse kural de
 ## 4. Kalite
 - Önce düşün; en küçük değişiklik; yalnız gerekeni değiştir; hedefi doğrulanabilir ölçüte çevir. Sadelik girdi doğrulama, yetkilendirme, hata yönetimi, işlem/kilit, tekrar-güvenliği (idempotency), denetim kaydı ve testi ASLA kısmaz.
 - Değişen bölgeyi test et; tam takım faz sonunda ve yayından önce.
+- Ücretsiz CI dakikası sınırlı: iş bitince tek push, yalnız belge değişikliğinde CI yok, yavaş testler haftalık ve elle, önce yerelde doğrula.
 - Her değişiklik performans, güvenlik, esneklik açısından tek satırla değerlendirilir.
 - Tarih/saat girdileri arayüzde ve sunucuda doğrulanır; başlangıç geçmişte olamaz, bitiş başlangıçtan sonra; sunucu saati geçerlidir.
 - Arayüz: beş genişlik; ajan ekran görüntüsüne kendisi bakar ve px ölçer (taşma, boşluk, dokunma hedefi); geliştirici araçlarının telefon kipi yerel açılır listeyi yanlış çizer; tek ortak seçim bileşeni, panel açıkken alttaki kaydırmayı kilitle; mevcut tasarım dilini kullan; işe uygun bileşen; gereksiz öğe yok; her işletme ayarı yönetici ekranından değişebilir.

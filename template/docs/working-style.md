@@ -31,6 +31,7 @@ The full list. Each rule has a reason; if the reason no longer holds, change the
 ## 4. Quality
 - Think first; smallest change; touch only what is needed; goal as a verifiable check. Simplicity never cuts validation, authorization, error handling, transactions/locks, idempotency, audit, tests.
 - Test the changed area; the full suite at phase end and before a release.
+- Free CI minutes are limited: push once when the job is done, no CI for docs-only changes, slow suites weekly and by hand, verify locally first.
 - Every change judged by performance, security, flexibility, one line each.
 - Dates/times validated on UI and server; start not in the past, end after start; the server clock rules.
 - UI: five widths; the agent looks at screenshots and measures px (overflow, gaps, touch targets); dev-tools phone mode misdraws native dropdowns; one shared select component, lock scroll under an open sheet; reuse the design language; right component for the job; nothing pointless; every business setting editable in the admin UI.

@@ -25,6 +25,7 @@ One line per memory, under 150 characters. Each file has frontmatter (name, desc
 - [feature-cards](feedback-feature-cards.md) — Every feature gets a card; limited rollouts are listed.
 - [phase-summary-and-review](feedback-phase-summary-and-review.md) — End each phase with a summary and a logic and security review.
 - [targeted-testing](feedback-targeted-testing.md) — Test the changed area; run the full suite at phase end.
+- [ci-minutes-budget](feedback-ci-minutes-budget.md) — Free CI minutes run out fast; batch pushes, no CI for docs, slow suites on a schedule.
 - [engineering-mindset](feedback-engineering-mindset.md) — Judge each change by performance, security and flexibility.
 - [additive-changes-flag-unneeded](feedback-additive-changes-flag-unneeded.md) — Add without breaking; tell the owner which requests are unneeded.
 - [routine-checks-just-do](feedback-routine-checks-just-do.md) — Do routine checks and small fixes without asking, then report.
