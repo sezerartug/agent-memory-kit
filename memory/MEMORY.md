@@ -3,10 +3,11 @@
 One line per memory, under 150 characters. Each file has frontmatter (name, description, metadata.type) and a body with **Why:** and **How to apply:**.
 
 - [ask-when-unclear](feedback-ask-when-unclear.md) — Ask instead of guessing, and ask what would improve the result.
+- [propose-better-way-first](feedback-propose-better-way-first.md) — Say it before starting if there is a clearly better way.
 - [plan-then-surgical-changes](feedback-plan-then-surgical-changes.md) — Plan first, change the minimum, prove it with a test.
 - [coordinator-delegates](feedback-coordinator-delegates.md) — The main session assigns, verifies and reports; agents work.
 - [model-tiers](feedback-model-tiers.md) — Use the cheapest sufficient model and state it every time.
-- [cross-model-testing](feedback-cross-model-testing.md) — The model that wrote the code never writes its tests.
+- [cross-model-testing](feedback-cross-model-testing.md) — The agent that wrote the code never writes or runs its tests.
 - [parallel-agents-and-resources](feedback-parallel-agents-and-resources.md) — Run 2-3 agents at most, check memory first, stop finished ones.
 - [worktree-discipline](feedback-worktree-discipline.md) — Isolated copies only for simultaneous code writers; remove when merged.
 - [token-discipline](feedback-token-discipline.md) — Read ranges, send long output to subagents, clear between tasks.
@@ -18,9 +19,9 @@ One line per memory, under 150 characters. Each file has frontmatter (name, desc
 - [single-tracker](feedback-single-tracker.md) — One tracker for all open work; IDs never deleted or reused.
 - [remind-owner-pending](feedback-remind-owner-pending.md) — End every report with what waits on the owner, by priority.
 - [open-questions](feedback-open-questions.md) — Label questions by job, track them, show a waiting-for-answer block.
-- [record-decisions-with-why](feedback-record-decisions-with-why.md) — Write every decision down the same day with its reason.
+- [record-decisions-with-why](feedback-record-decisions-with-why.md) — Write every decision down the same day with its reason and a real example.
 - [verified-facts](feedback-verified-facts.md) — State facts with source and date; mark unchecked ones.
-- [docs-stay-current](feedback-docs-stay-current.md) — After each conversation update docs and delete stale text.
+- [docs-stay-current](feedback-docs-stay-current.md) — After each conversation update docs, delete stale text; one source per rule.
 - [session-record](feedback-session-record.md) — Save a full record at day end, before clear, and near full context.
 - [feature-cards](feedback-feature-cards.md) — Every feature gets a card; limited rollouts are listed.
 - [phase-summary-and-review](feedback-phase-summary-and-review.md) — End each phase with a summary and a logic and security review.
@@ -41,5 +42,5 @@ One line per memory, under 150 characters. Each file has frontmatter (name, desc
 - [temp-cleanup](feedback-temp-cleanup.md) — Keep temp files in the temp folder and delete them on schedule.
 - [commands-for-the-owner](feedback-commands-for-the-owner.md) — Run commands yourself; label where the owner must run one.
 - [shell-escape-traps](feedback-shell-escape-traps.md) — Write escape-heavy code with the editor tool, not heredocs.
-- [prior-decisions-check](feedback-prior-decisions-check.md) — Check earlier owner decisions before delegating.
+- [prior-decisions-check](feedback-prior-decisions-check.md) — Search the records before delegating or claiming something is missing.
 - [language-policy](feedback-language-policy.md) — Code and commits in English; docs in the owner language.

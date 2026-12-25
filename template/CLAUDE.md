@@ -15,7 +15,8 @@ Detail is read when needed, not auto-loaded (token saving). Team and roles: `doc
 1. Think first. Do not guess missing information; ask, and list what you need. Several readings: show options.
 2. Simplicity: the smallest code that solves the problem; reuse existing code and the standard library.
 3. Surgical changes: touch only what the task needs; clean up only your own leftovers.
-4. Goal-driven: turn the task into a verifiable check; failing test first, then code, then refactor. Never say "works" without running the test.
+4. Better way: if there is a clearly better way than the one the owner asked for, say so before starting.
+5. Goal-driven: turn the task into a verifiable check; in critical areas a failing test first, then code, then refactor. Never say "works" before the test was run.
 Simplicity never reduces: input validation, authorization, error handling, transactions or locks, idempotency, audit logging, tests.
 
 ## Invariants (project-specific; delete what does not apply)
@@ -36,7 +37,7 @@ Simplicity never reduces: input validation, authorization, error handling, trans
 3. Update the tracker row (`docs/WORK.md`): Status plus Proof. `shipped` only when verified.
 4. Update the matching guide in `docs/guides/` in the same commit (+ "Last verified" date), a feature card in `docs/FEATURES.md`, a decision in `docs/DECISIONS.md`, a new bug in `docs/BUGS.md`.
 5. Add one entry on top of `docs/LOG.md`. At day end update `docs/START.md`.
-6. The code-writing model does not write its own tests (see `docs/team.md`).
+6. The agent that wrote the code neither writes nor runs its tests; a separate agent verifies (see `docs/team.md`).
 7. Report: changed files, what was skipped, remaining risks. Label each item "live" or "local only". Never present untested work as working.
 
 ## Tracking

@@ -1,6 +1,6 @@
 # Seed memory
 
-Claude Code keeps long-term memory as small markdown files in a folder. This folder is a seed set: 41 generic working rules, each with the reason behind it. A new project installs them on day one so the agent already knows how you want to work.
+Claude Code keeps long-term memory as small markdown files in a folder. This folder is a seed set: 42 generic working rules, each with the reason behind it. A new project installs them on day one so the agent already knows how you want to work.
 
 ## The four memory types
 
@@ -25,6 +25,7 @@ The rule in one or two sentences.
 
 **Why:** the failure or preference behind it.
 **How to apply:** when and how it applies. Related: [[feedback-other-rule]].
+**Example:** the real situation it came from (never invented; "unknown" if not known).
 ```
 
 `MEMORY.md` is the index: one line per memory, under about 150 characters, `- [Title](file.md) — hook`. The agent loads the index each session and opens a memory only when relevant.

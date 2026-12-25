@@ -8,7 +8,7 @@ A "second brain" starter kit for AI coding agents (built for Claude Code). It tu
 
 Coding agents forget. Every new project, every `/clear`, every new machine starts from zero: the agent guesses, repeats old mistakes, loses questions, and the owner re-explains the same preferences. This kit keeps the knowledge in files:
 
-- **Rules with reasons** (`memory/`, `template/docs/working-style.md`): 41 seed rules, each stating WHY it exists, so you can drop or change a rule when its reason no longer holds.
+- **Rules with reasons** (`memory/`, `template/docs/working-style.md`): 42 seed rules, each stating WHY it exists, so you can drop or change a rule when its reason no longer holds.
 - **What to do when...** (`playbook/`): symptom, first check, fix and the rule it created, for flaky tests, failed deploys, lost questions, exposed secrets and more.
 - **Records** (`template/docs/`): one tracker for all work, decisions with reasons, feature cards, log, bug history, daily lists.
 - **Team** (`template/.claude/agents/`, `template/docs/team.md`): a coordinator plus role agents, with model tiers so cost stays under control.
@@ -52,7 +52,7 @@ Run `/kit-update` inside the installed project. It finds the kit through `.agent
         +-----------------------------+---------------------+-----------+---------------+
         |                             |                     |                           |
    role agents                  seed memory           project docs                 scripts/docs-check
- (tiers S0..S3, tests by     (41 rules + why,        START  WORK(tracker)          validates tracker rows,
+ (tiers S0..S3, tests by     (42 rules + why,        START  WORK(tracker)          validates tracker rows,
   a different model)          loaded each session)   DECISIONS FEATURES LOG        IDs never lost (git HEAD),
         |                             |               BUGS daily/ guides/            due follow-ups, questions,
         +--------- playbook: what to do when... ------+                              broken doc links
@@ -69,7 +69,7 @@ Everything is plain markdown plus one script. Nothing leaves your machine; the s
 | Path | Content |
 |---|---|
 | `template/` | Files copied into a new project: `CLAUDE.md`, `docs/`, `.claude/agents/`, `.claude/commands/` (not `setup`, which stays in the kit at `.claude/commands/setup.md`) |
-| `memory/` | Seed memory (41 rules) and `README.md` explaining the 4 memory types |
+| `memory/` | Seed memory (42 rules) and `README.md` explaining the 4 memory types |
 | `playbook/` | 18 "what to do when" entries |
 | `domain-packs/` | Optional rules per product domain (payments and financial apps, personal data) |
 | `scripts/` | `docs-check` (+ tests), `kit-diff` (used by `/kit-update`), `leak-scan` (+ allowlist), `.github/workflows/ci.yml` runs both |

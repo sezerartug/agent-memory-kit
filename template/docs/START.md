@@ -34,7 +34,7 @@ Last updated: YYYY-MM-DD.
 2. Label every item "live" or "local only".
 3. Ask when unclear; do not wait for routine technical decisions.
 4. The main session coordinates; at most {{PARALLEL_LIMIT}} agents; stop finished ones.
-5. The code-writing model does not write its own tests.
+5. The agent that wrote the code neither writes nor runs its tests.
 6. Every request, question, decision and follow-up is a tracker row the same turn.
 7. Every decision goes to `docs/DECISIONS.md` with its reason the same day.
 8. At the end of a conversation update guides, features, decisions, log; delete stale text.

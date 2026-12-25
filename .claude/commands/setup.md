@@ -36,7 +36,7 @@ Round 3, process
 13. Parallel agent limit (default 2-3) and whether the machine is small on memory (default: ask the OS, lower the limit if under 16 GB).
 
 Round 4, memory and hosting
-14. Install the seed memory (41 rules)? Default yes. Show the table "Which memory rules are optional" and ask which to drop; default "pick for me".
+14. Install the seed memory (42 rules)? Default yes. Show the table "Which memory rules are optional" and ask which to drop; default "pick for me".
 15. Git: is there a remote, and is it PRIVATE? Default: no remote now. Where is the backup of code and memory? Never make anything public.
 16. Anything else the agent must always know about the owner (a preference, a hard "never")? It becomes a `user`-type memory or a CLAUDE.md line.
 

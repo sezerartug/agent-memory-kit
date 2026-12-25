@@ -16,6 +16,7 @@ Install if your product collects, stores or shows data about people (names, cont
 10. **Support export and deletion requests** from users, with an owner and a deadline. How: a tracked procedure with a tracker row per request.
 11. **Third parties get the minimum and a written reason.** Why: every processor widens the risk. How: list them in the data map; no personal data in prompts or tickets sent to outside tools unless the owner decided so.
 12. **Decide the incident procedure before an incident.** How: who decides, who is told, within what time, what is recorded (see `playbook/secret-exposed.md` for the first steps).
+13. **Version legal texts and never touch consent records.** Why: the record proves who accepted which text; a rewritten or invented record proves nothing. How: keep two values per text, the CURRENT version (new acceptances are stored with it) and the REQUIRED version (anyone below it is asked again). A clarification raises only the current one; the owner decides when to raise the required one. Someone who accepted an older text accepted only that text. If a consent would now cover a new recipient or purpose, ask again.
 
 ## Acceptance snippets
 
@@ -23,3 +24,4 @@ Install if your product collects, stores or shows data about people (names, cont
 - A user of role A cannot read a record of user B (test).
 - The retention job deletes a seeded expired record and leaves a fresh one.
 - A search of logs for a seeded fake email finds nothing.
+- Raising only the current version of a legal text changes no stored acceptance and asks nobody again; raising the required version asks everyone below it.
